@@ -1,0 +1,49 @@
+schema_version: 1
+
+context:
+  version: "0.3.2"
+  python_min: "3.11"
+
+package:
+  name: cmweather
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/cmweather/cmweather-${{ version }}.tar.gz
+  sha256: d374b068fcbfeed87bc511f1f77a6047ae752f4a175a852587414b615b4baa5a
+
+build:
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  number: 2
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=45
+    - setuptools-scm >=6.2
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - numpy
+    - matplotlib-base
+
+tests:
+  - python:
+      imports:
+        - cmweather
+      pip_check: true
+
+about:
+  homepage: https://github.com/openradar/cmweather
+  repository: https://github.com/openradar/cmweather
+  documentation: https://cmweather.readthedocs.io
+  license: MIT
+  license_file: LICENSE
+  summary: A library of useful colormaps when visualizing weather and climate data, with numerous color vision deficiency friendly options
+
+extra:
+  recipe-maintainers:
+    - mgrover1
+    - zssherman
